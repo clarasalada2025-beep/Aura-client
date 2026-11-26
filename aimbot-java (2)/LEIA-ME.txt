@@ -1,0 +1,20 @@
+AIMBOT PARA O ERAGLERCRAFTX u53 (so para singleplayer / servidor proprio)
+
+1) Baixe o workspace (o mesmo u53): https://github.com/Eaglercraft-Archive/EaglercraftX-1_8-workspace
+2) Copie a pasta "src" deste zip POR CIMA da pasta "src" do workspace (aceite substituir):
+     src/game/java/net/minecraft/client/mods/AimAssist.java        (arquivo NOVO)
+     src/game/java/net/minecraft/client/renderer/EntityRenderer.java  (1 linha adicionada)
+     src/main/java/net/lax1dude/eaglercraft/v1_8/Keyboard.java        (6 linhas adicionadas)
+   (ou, se preferir, use o aimbot.patch com:  git apply aimbot.patch  + copie o AimAssist.java)
+3) Compile (precisa de Java 17+ e internet na primeira vez):
+     WASM (o seu index.html atual):  target_teavm_wasm_gc  -> MakeWASMClientBundle.bat (Windows) ou .sh
+        saida em: target_teavm_wasm_gc/javascript_dist
+     JavaScript:                      target_teavm_javascript -> MakeOfflineDownload.bat / .sh
+4) Pegue o HTML gerado (offline download), ponha o menu (eagmenu.js) e o aimbot.js como no index.html atual.
+
+USO
+  - FREELOOK: ligue pelo menu (Movements +) ou aperte F6 (liga) / F12 (desliga). A camera vai para a 3a pessoa e o mouse gira so a camera; o personagem mantem a direcao.
+  - Arquivos novos: AimAssist.java e Freelook.java (mods/); EntityRenderer.java alterado.
+  - Ligue pelo menu (Aimbot) ou aperte F9 (liga) / F10 (desliga) no jogo.
+  - Por padrao ele so mira enquanto voce SEGURA o botao esquerdo. (ONLY_WHILE_ATTACKING em AimAssist.java)
+  - Ajustes (alcance, campo, suavidade, jogadores/mobs) ficam nas constantes no topo de AimAssist.java.
